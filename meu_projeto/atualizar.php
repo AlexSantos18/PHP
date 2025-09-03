@@ -2,6 +2,8 @@
 session_start();
 require_once 'conexao.php';
 
+// Verificação de dados 
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dados = [
         ':nome' => $_POST['nome_cliente'],
@@ -10,6 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ':data' => $_POST['data_nascimento_cliente'],
         ':id' => $_POST['id']
     ];
+
+    // tratamento de erros e instancia de PDO
     try {
         $stmt = $pdo->prepare("UPDATE clientes SET nome = :nome, cpf = :cpf, email = :email, data_nascimento = :data WHERE id = :id");
         $stmt->execute($dados);

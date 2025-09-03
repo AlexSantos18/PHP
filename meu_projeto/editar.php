@@ -2,12 +2,14 @@
 session_start();
 require_once 'conexao.php';
 
+// procura o cliente pelo ID
+
 if (!isset($_GET['id'])) {
     $_SESSION['mensagem'] = ['tipo' => 'danger', 'texto' => 'Cliente não encontrado.'];
     header('Location: index.php');
     exit;
 }
-
+// prepara a busca o cliente pelo ID no banco de dados 
 $id = (int)$_GET['id'];
 $stmt = $pdo->prepare("SELECT * FROM clientes WHERE id = :id");
 $stmt->execute([':id' => $id]);

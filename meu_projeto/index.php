@@ -11,12 +11,16 @@ $inicio = ($pagina - 1) * $porPagina;
 $total = $pdo->query("SELECT COUNT(*) FROM clientes")->fetchColumn();
 $totalPaginas = ceil($total / $porPagina);
 
+// instancia a consulta dos dados no banco
+
 $stmt = $pdo->prepare("SELECT * FROM clientes ORDER BY id DESC LIMIT :inicio, :qtd");
 $stmt->bindValue(':inicio', $inicio, PDO::PARAM_INT);
 $stmt->bindValue(':qtd', $porPagina, PDO::PARAM_INT);
 $stmt->execute();
 $clientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
